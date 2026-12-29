@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Image Gallery </title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <h1>Image gallery</h1>
+      <p id="count" aria-live="polite"></p>
+    </div>
+    <div class="controls">
+      <label class="search">
+        <span class="sr">Search photos</span>
+        <input id="search" type="search" placeholder="Search photos  ( / )" autocomplete="off">
+      </label>
+      <label>
+        <span class="sr">Sort photos</span>
+        <select id="sort">
+          <option value="default">Default order</option>
+          <option value="az">Title A to Z</option>
+          <option value="za">Title Z to A</option>
+          <option value="favs">Favorites first</option>
+        </select>
+      </label>
+      <button id="themeBtn" class="icon-btn" type="button"></button>
+    </div>
+    <nav class="filters" id="filters" aria-label="Filter by category"></nav>
+  </header>
+
+  <main>
+    <section class="gallery" id="gallery" aria-label="Photos"></section>
+    <p class="empty" id="empty" hidden>No photos match. Try another search or category.</p>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+    <div class="progress"><i id="progress"></i></div>
+    <div class="lb-bar">
+      <div class="lb-info"><strong id="lbTitle"></strong><span id="lbCount"></span></div>
+      <div class="lb-actions">
+        <button class="lb-btn" id="lbFav" title="Favorite (L)" aria-label="Favorite">&#9829;</button>
+        <button class="lb-btn" id="lbZoomOut" title="Zoom out (-)" aria-label="Zoom out">&minus;</button>
+        <button class="lb-btn" id="lbZoomIn" title="Zoom in (+)" aria-label="Zoom in">+</button>
+        <button class="lb-btn" id="lbPlay" title="Slideshow (Space)" aria-label="Start slideshow">&#9654;</button>
+        <button class="lb-btn" id="lbFs" title="Full screen (F)" aria-label="Full screen">&#9974;</button>
+        <button class="lb-btn" id="lbDl" title="Download" aria-label="Download image">&darr;</button>
+        <button class="lb-btn" id="lbLink" title="Copy link" aria-label="Copy link to this photo">&#10697;</button>
+        <button class="lb-btn" id="lbClose" title="Close (Esc)" aria-label="Close viewer">&times;</button>
+      </div>
+    </div>
+    <div class="lb-stage" id="stage">
+      <div class="loader" id="loader" aria-hidden="true"></div>
+      <img id="lbImg" alt="" draggable="false">
+      <button class="lb-btn lb-nav lb-prev" id="lbPrev" aria-label="Previous image">&#10094;</button>
+      <button class="lb-btn lb-nav lb-next" id="lbNext" aria-label="Next image">&#10095;</button>
+    </div>
+    <div class="thumbs" id="thumbs" aria-label="Thumbnails"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
